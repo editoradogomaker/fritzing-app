@@ -10,24 +10,24 @@ PINS = [("C", "Collector (phototransistor)"), ("E", "Emitter (phototransistor)")
         ("A", "Anode (IR LED)"), ("K", "Cathode (IR LED)")]
 FONT = "Droid Sans, Arial, sans-serif"
 
-# ---- breadboard: 1 unit = 0.01in. Legs bent to a 0.1in row so it plugs into a breadboard.
+# ---- breadboard: top view (like the breadboard itself), 1 unit = 0.01in.
+# Legs leave the bottom edge and end on a 0.1in row so the part plugs into a breadboard.
 def breadboard():
     legs_x = [10, 20, 30, 40]
-    s = ['<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.76in" viewBox="0 0 50 76">', '<g id="breadboard">']
-    for x in legs_x:  # silver legs
-        s.append(f'<rect x="{x-0.8}" y="34" width="1.6" height="39" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="0.2"/>')
-    s += ['<rect x="4.9" y="8" width="40.2" height="27.6" rx="1" fill="#141414" stroke="#000" stroke-width="0.4"/>',
-          # mounting clips
-          '<rect x="2.5" y="22" width="2.4" height="9" fill="#141414"/><rect x="45.1" y="22" width="2.4" height="9" fill="#141414"/>',
-          # phototransistor dome (dark) and IR LED dome (clear blue)
-          '<path d="M10 10 A5.5 5.5 0 0 1 21 10 Z" fill="#262626" stroke="#000" stroke-width="0.3"/>',
-          '<path d="M29 10 A5.5 5.5 0 0 1 40 10 Z" fill="#3f8fe0" stroke="#1b5aa0" stroke-width="0.3"/>',
-          '<rect x="12" y="15" width="26" height="12" fill="#0b0b0b" stroke="#2a2a2a" stroke-width="0.3"/>',
-          f'<text x="25" y="23.5" font-family="{FONT}" font-size="4.2" fill="#8a8a8a" text-anchor="middle">TCRT5000</text>']
+    s = ['<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.42in" viewBox="0 0 50 42">', '<g id="breadboard">']
+    for x in legs_x:  # silver legs seen from above
+        s.append(f'<rect x="{x-1.2}" y="24" width="2.4" height="16" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="0.3"/>')
+    s += ['<rect x="4.9" y="2" width="40.2" height="23" rx="1" fill="#141414" stroke="#000" stroke-width="0.4"/>',
+          # mounting clips on both short sides
+          '<rect x="2.5" y="9" width="2.4" height="9" fill="#141414"/><rect x="45.1" y="9" width="2.4" height="9" fill="#141414"/>',
+          # phototransistor lens (dark, left) and IR LED lens (clear blue, right), 5.5mm apart
+          '<circle cx="14.2" cy="12" r="6.2" fill="#262626" stroke="#000" stroke-width="0.4"/><circle cx="14.2" cy="12" r="3.6" fill="#3a3a3a"/>',
+          '<circle cx="35.8" cy="12" r="6.2" fill="#3f8fe0" stroke="#1b5aa0" stroke-width="0.4"/><circle cx="35.8" cy="12" r="3.6" fill="#8cc4ff"/>',
+          f'<text x="25" y="22.6" font-family="{FONT}" font-size="3" fill="#8a8a8a" text-anchor="middle">TCRT5000</text>']
     for i, x in enumerate(legs_x):
-        s.append(f'<text x="{x}" y="33.5" font-family="{FONT}" font-size="3.4" fill="#ddd" text-anchor="middle">{PINS[i][0]}</text>')
+        s.append(f'<text x="{x}" y="29.5" font-family="{FONT}" font-size="3.2" fill="#222222" text-anchor="middle">{PINS[i][0]}</text>')
     for i, x in enumerate(legs_x):
-        s.append(f'<rect id="connector{i}pin" x="{x-1.5}" y="68" width="3" height="6" fill="none" stroke="none"/>')
+        s.append(f'<rect id="connector{i}pin" x="{x-1.5}" y="34" width="3" height="6" fill="none" stroke="none"/>')
     s += ['</g>', '</svg>']
     return "\n".join(s)
 
