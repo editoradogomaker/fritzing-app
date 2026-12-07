@@ -11,23 +11,25 @@ PINS = [("C", "Collector (phototransistor)"), ("E", "Emitter (phototransistor)")
 FONT = "Droid Sans, Arial, sans-serif"
 
 # ---- breadboard: top view (like the breadboard itself), 1 unit = 0.01in.
-# Legs leave the bottom edge and end on a 0.1in row so the part plugs into a breadboard.
+# 4 legs in the datasheet's 2x2 layout (top row C, A / bottom row E, K). Columns are drawn 0.2in apart
+# (datasheet: 5.5mm) so the legs still land on breadboard holes; rows are 0.1in (2.54mm).
+LEGS = [(15, 8.4), (15, 18.4), (35, 8.4), (35, 18.4)]  # connector0..3 = C, E, A, K
+
 def breadboard():
-    legs_x = [10, 20, 30, 40]
-    s = ['<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.42in" viewBox="0 0 50 42">', '<g id="breadboard">']
-    for x in legs_x:  # silver legs seen from above
-        s.append(f'<rect x="{x-1.2}" y="24" width="2.4" height="16" fill="#c9c9c9" stroke="#8c8c8c" stroke-width="0.3"/>')
-    s += ['<rect x="4.9" y="2" width="40.2" height="23" rx="1" fill="#141414" stroke="#000" stroke-width="0.4"/>',
-          # mounting clips on both short sides
-          '<rect x="2.5" y="9" width="2.4" height="9" fill="#141414"/><rect x="45.1" y="9" width="2.4" height="9" fill="#141414"/>',
-          # phototransistor lens (dark, left) and IR LED lens (clear blue, right), 5.5mm apart
-          '<circle cx="14.2" cy="12" r="6.2" fill="#262626" stroke="#000" stroke-width="0.4"/><circle cx="14.2" cy="12" r="3.6" fill="#3a3a3a"/>',
-          '<circle cx="35.8" cy="12" r="6.2" fill="#3f8fe0" stroke="#1b5aa0" stroke-width="0.4"/><circle cx="35.8" cy="12" r="3.6" fill="#8cc4ff"/>',
-          f'<text x="25" y="22.6" font-family="{FONT}" font-size="3" fill="#8a8a8a" text-anchor="middle">TCRT5000</text>']
-    for i, x in enumerate(legs_x):
-        s.append(f'<text x="{x}" y="29.5" font-family="{FONT}" font-size="3.2" fill="#222222" text-anchor="middle">{PINS[i][0]}</text>')
-    for i, x in enumerate(legs_x):
-        s.append(f'<rect id="connector{i}pin" x="{x-1.5}" y="34" width="3" height="6" fill="none" stroke="none"/>')
+    s = ['<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.27in" viewBox="0 0 50 27">', '<g id="breadboard">',
+         '<rect x="4.9" y="2" width="40.2" height="22.8" rx="1" fill="#141414" stroke="#000" stroke-width="0.4"/>',
+         # mounting clips on both short sides
+         '<rect x="2.5" y="8" width="2.4" height="9" fill="#141414"/><rect x="45.1" y="8" width="2.4" height="9" fill="#141414"/>',
+         # phototransistor lens (dark, left) and IR LED lens (clear blue, right)
+         '<circle cx="14.2" cy="13.4" r="3.2" fill="#2e2e2e" stroke="#000" stroke-width="0.3"/>',
+         '<circle cx="35.8" cy="13.4" r="3.2" fill="#3f8fe0" stroke="#1b5aa0" stroke-width="0.3"/><circle cx="35.8" cy="13.4" r="1.7" fill="#8cc4ff"/>',
+         f'<text x="25" y="14.4" font-family="{FONT}" font-size="2.6" fill="#8a8a8a" text-anchor="middle">TCRT5000</text>']
+    for i, (x, y) in enumerate(LEGS):  # silver leads seen from above + letter
+        s.append(f'<circle cx="{x}" cy="{y}" r="1.7" fill="#d0d0d0" stroke="#8c8c8c" stroke-width="0.3"/><circle cx="{x}" cy="{y}" r="0.6" fill="#555"/>')
+        lx, anchor = (x - 3.4, "end") if x < 25 else (x + 3.4, "start")
+        s.append(f'<text x="{lx}" y="{y+1.1}" font-family="{FONT}" font-size="3.2" fill="#e6e6e6" text-anchor="{anchor}">{PINS[i][0]}</text>')
+    for i, (x, y) in enumerate(LEGS):
+        s.append(f'<rect id="connector{i}pin" x="{x-1.5}" y="{y-1.5}" width="3" height="3" fill="none" stroke="none"/>')
     s += ['</g>', '</svg>']
     return "\n".join(s)
 
@@ -101,7 +103,7 @@ def fzp():
 <property name='variant'>variant 1</property>
 <property name='part number'>TCRT5000</property>
 </properties>
-<description>Vishay TCRT5000 reflective optical sensor: IR LED (A, K) + phototransistor (C, E). Body 10.2 x 5.8 x 7 mm. Breadboard view has the legs bent to a 0.1in row (C, E, A, K); the PCB footprint follows the datasheet (5.5 x 2.54 mm).</description>
+<description>Vishay TCRT5000 reflective optical sensor: IR LED (A, K) + phototransistor (C, E). Body 10.2 x 5.8 x 7 mm. Top-view breadboard drawing with the 2x2 lead layout (C, A / E, K); the PCB footprint follows the datasheet (5.5 x 2.54 mm).</description>
 <views>
 <breadboardView><layers image='breadboard/{NAME}_breadboard.svg'><layer layerId='breadboard'/></layers></breadboardView>
 <schematicView><layers image='schematic/{NAME}_schematic.svg'><layer layerId='schematic'/></layers></schematicView>
