@@ -11,22 +11,24 @@ PINS = [("C", "Collector (phototransistor)"), ("E", "Emitter (phototransistor)")
 FONT = "Droid Sans, Arial, sans-serif"
 
 # ---- breadboard: top view (like the breadboard itself), 1 unit = 0.01in.
-# 4 legs in the datasheet's 2x2 layout (top row C, A / bottom row E, K). Columns are drawn 0.2in apart
-# (datasheet: 5.5mm) so the legs still land on breadboard holes; rows are 0.1in (2.54mm).
-LEGS = [(15, 8.4), (15, 18.4), (35, 8.4), (35, 18.4)]  # connector0..3 = C, E, A, K
+# The real part straddles the breadboard's center channel: the two lead columns (5.5mm in the datasheet)
+# land 0.3in apart, one on each side of the channel; the lead rows are 0.1in apart (adjacent strips).
+# Datasheet top view rotated 90deg CCW: LED (A, K) on top, phototransistor (C, E) at the bottom.
+CX, CY = 25, 23
+LEGS = [(20, 38), (30, 38), (20, 8), (30, 8)]  # connector0..3 = C, E, A, K
 
 def breadboard():
-    s = ['<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.27in" viewBox="0 0 50 27">', '<g id="breadboard">',
-         '<rect x="4.9" y="2" width="40.2" height="22.8" rx="1" fill="#141414" stroke="#000" stroke-width="0.4"/>',
-         # mounting clips on both short sides
-         '<rect x="2.5" y="8" width="2.4" height="9" fill="#141414"/><rect x="45.1" y="8" width="2.4" height="9" fill="#141414"/>',
-         # phototransistor lens (dark, left) and IR LED lens (clear blue, right)
-         '<circle cx="14.2" cy="13.4" r="3.2" fill="#2e2e2e" stroke="#000" stroke-width="0.3"/>',
-         '<circle cx="35.8" cy="13.4" r="3.2" fill="#3f8fe0" stroke="#1b5aa0" stroke-width="0.3"/><circle cx="35.8" cy="13.4" r="1.7" fill="#8cc4ff"/>',
-         f'<text x="25" y="14.4" font-family="{FONT}" font-size="2.6" fill="#8a8a8a" text-anchor="middle">TCRT5000</text>']
+    s = ['<svg xmlns="http://www.w3.org/2000/svg" width="0.5in" height="0.46in" viewBox="0 0 50 46">', '<g id="breadboard">',
+         '<rect x="13.6" y="2.9" width="22.8" height="40.2" rx="1" fill="#141414" stroke="#000" stroke-width="0.4"/>',
+         # mounting clips on both long sides, at the channel
+         '<rect x="11.2" y="19" width="2.4" height="8" fill="#141414"/><rect x="36.4" y="19" width="2.4" height="8" fill="#141414"/>',
+         # IR LED lens (clear blue, top) and phototransistor lens (dark, bottom)
+         '<circle cx="25" cy="12.2" r="3.2" fill="#3f8fe0" stroke="#1b5aa0" stroke-width="0.3"/><circle cx="25" cy="12.2" r="1.7" fill="#8cc4ff"/>',
+         '<circle cx="25" cy="33.8" r="3.2" fill="#2e2e2e" stroke="#000" stroke-width="0.3"/>',
+         f'<text x="25" y="24.2" font-family="{FONT}" font-size="2.6" fill="#8a8a8a" text-anchor="middle">TCRT5000</text>']
     for i, (x, y) in enumerate(LEGS):  # silver leads seen from above + letter
         s.append(f'<circle cx="{x}" cy="{y}" r="1.7" fill="#d0d0d0" stroke="#8c8c8c" stroke-width="0.3"/><circle cx="{x}" cy="{y}" r="0.6" fill="#555"/>')
-        lx, anchor = (x - 3.4, "end") if x < 25 else (x + 3.4, "start")
+        lx, anchor = (x - 3.2, "end") if x < CX else (x + 3.2, "start")
         s.append(f'<text x="{lx}" y="{y+1.1}" font-family="{FONT}" font-size="3.2" fill="#e6e6e6" text-anchor="{anchor}">{PINS[i][0]}</text>')
     for i, (x, y) in enumerate(LEGS):
         s.append(f'<rect id="connector{i}pin" x="{x-1.5}" y="{y-1.5}" width="3" height="3" fill="none" stroke="none"/>')
@@ -103,7 +105,7 @@ def fzp():
 <property name='variant'>variant 1</property>
 <property name='part number'>TCRT5000</property>
 </properties>
-<description>Vishay TCRT5000 reflective optical sensor: IR LED (A, K) + phototransistor (C, E). Body 10.2 x 5.8 x 7 mm. Top-view breadboard drawing with the 2x2 lead layout (C, A / E, K); the PCB footprint follows the datasheet (5.5 x 2.54 mm).</description>
+<description>Vishay TCRT5000 reflective optical sensor: IR LED (A, K) + phototransistor (C, E). Body 10.2 x 5.8 x 7 mm. Top-view breadboard drawing: straddles the breadboard channel (leads 0.3in across, 0.1in along); the PCB footprint follows the datasheet (5.5 x 2.54 mm).</description>
 <views>
 <breadboardView><layers image='breadboard/{NAME}_breadboard.svg'><layer layerId='breadboard'/></layers></breadboardView>
 <schematicView><layers image='schematic/{NAME}_schematic.svg'><layer layerId='schematic'/></layers></schematicView>
